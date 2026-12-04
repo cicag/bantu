@@ -1,6 +1,8 @@
 <?php
-require 'functions.php';
-$keyword = $_GET["keywordlive"];
+// Muat .env + fungsi pencarian, tangkap GET dari JS ajax
+require __DIR__ . '/../../config/bootstrap.php';
+
+$keyword = isset($_GET['keywordlive']) ? $_GET['keywordlive'] : '';
 $diabetes = cari($keyword);
 ?>
 
@@ -17,7 +19,11 @@ $diabetes = cari($keyword);
 
             <div class="tab-content" id="gejala-<?= $row["id"]; ?>">
                 <div class="advice-box">
-                      <?php if (!empty($row["gbrgejala"])): ?>
+                      <?php
+                    // Path relatif terhadap dokumen index2.php, bukan terhadap
+                    // lokasi dx.php. Fragmen ini disuntikkan lewat innerHTML.
+                    ?>
+                    <?php if (!empty($row["gbrgejala"])): ?>
                         <div style="margin-top:10px;"><img src="asset/img/<?= $row["gbrgejala"]; ?>" width="300"></div>
                     <?php endif; ?>
                     <?= nl2br($row["gejala"]); ?>

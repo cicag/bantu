@@ -1,2 +1,6 @@
-asset/img/*
-!asset/img/bening.webp
+# Kredensial database bersifat lokal, jangan pernah di-commit.
+.env
+
+# Gambar berikut belum bebas copyright; jangan di-commit.
+public/asset/img/hipoberat.webp
+public/asset/img/prmdmakan.webp

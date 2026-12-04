@@ -1,6 +1,9 @@
 <?php
-require 'search/functions.php';
-$diabetes = cari($_POST["keyword"]);
+// Muat .env + fungsi pencarian, tangkap POST dari index.php
+require __DIR__ . '/../config/bootstrap.php';
+
+$keyword = isset($_POST['keyword']) ? $_POST['keyword'] : '';
+$diabetes = cari($keyword);
 ?>
 
 <!DOCTYPE html>
@@ -164,7 +167,7 @@ $diabetes = cari($_POST["keyword"]);
 <script src="js/search.js"></script>
 
 <footer class="footer">
-    <a href="src/about.php">Bantu v0.0.1-pre-alpha</a>
+    <a href="about.php">Bantu v0.0.2</a>
 </footer>
 
 </body>

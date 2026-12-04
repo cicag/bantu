@@ -1,5 +1,5 @@
 <?php
-require 'search/functions.php';
+// Halaman ini hanya menampilkan form pencarian, jadi tidak perlu koneksi database.
 ?>
 
 <!DOCTYPE html>
@@ -27,7 +27,7 @@ require 'search/functions.php';
 
 </div>
 <footer class="footer">
-    <a href="src/about.php">Bantu v0.0.1-pre-alpha</a>
+    <a href="about.php">Bantu v0.0.2</a>
 </footer>
 </body>
 

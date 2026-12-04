@@ -28,20 +28,31 @@ function inisialisasiTab() {
     });
 }
 
-
 inisialisasiTab();
 
 // Event live search
+var xhr = null;
+var jedaKetik = null;
+
 keywordlive.addEventListener('keyup', function() {
-    var xhr = new XMLHttpRequest();
+    // Tunda request dan batalkan request sebelumnya agar hasil lama tidak menimpa hasil baru.
+    clearTimeout(jedaKetik);
+    if (xhr) {
+        xhr.abort();
+    }
 
-    xhr.onreadystatechange = function() {
-        if (xhr.readyState == 4 && xhr.status == 200) {
-            wadah.innerHTML = xhr.responseText;
-            inisialisasiTab(); // <- ini penting
-        }
-    };
+    jedaKetik = setTimeout(function() {
+        xhr = new XMLHttpRequest();
+        var request = xhr;
 
-    xhr.open('GET', 'search/dx.php?keywordlive=' + encodeURIComponent(keywordlive.value), true);
-    xhr.send();
+        xhr.onreadystatechange = function() {
+            if (request === xhr && request.readyState === 4 && request.status === 200) {
+                wadah.innerHTML = request.responseText;
+                inisialisasiTab(); // pasang lagi event tab pada kartu hasil AJAX
+            }
+        };
+
+        xhr.open('GET', 'search/dx.php?keywordlive=' + encodeURIComponent(keywordlive.value), true);
+        xhr.send();
+    }, 150);
 });

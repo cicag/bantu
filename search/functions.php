@@ -1,17 +1,6 @@
 <?php
 //koneksql
-$db = mysqli_connect("localhost", "root", "1234", "bantu");
-
-//kontainerdata
-function query($query) {
-    global $db;
-    $dba = mysqli_query($db, $query);
-    $rows = [];
-    while( $row = mysqli_fetch_assoc($dba)){
-        $rows[] = $row;
-    }
-	return $rows;
-}
+require_once __DIR__ . '/../config/database.php';
 
 //pencari
 function cari($keyword) {
@@ -27,15 +16,23 @@ function cari($keyword) {
         $keyword = (int) $keyword;
         $query = "SELECT * FROM diabetes WHERE $keyword BETWEEN nummin AND nummax";
     } else {
-        // Input teks
-        $keyword = mysqli_real_escape_string($db, $keyword);
-
-        // Support multi keyword pakai spasi atau koma
+        // Input teks: support multi keyword pakai spasi atau koma
         $keywords = preg_split('/[\s,]+/', $keyword);
+
+        // Buang token kosong dari pemisah di awal atau akhir, mis. "pusing, gemetar,"
+        // Tanpa ini token kosong menjadi LIKE '%%' yang cocok dengan semua baris.
+        $keywords = array_filter($keywords, static fn($word) => $word !== '');
+
+        // Input hanya pemisah, tidak ada kata yang bisa dicocokkan
+        if (!$keywords) {
+            return [];
+        }
 
         $conditions = [];
         foreach ($keywords as $word) {
             $word = mysqli_real_escape_string($db, $word);
+            // '%' dan '_' adalah wildcard LIKE; escape supaya dibaca sebagai huruf biasa.
+            $word = addcslashes($word, '%_');
             $conditions[] = "(
                 dx LIKE '%$word%' OR
                 gejala LIKE '%$word%' OR
