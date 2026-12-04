@@ -1,6 +1,5 @@
 <?php
-// Muat fungsi dasar pencarian
-require 'search/functions.php';
+// Halaman ini hanya menampilkan form pencarian, jadi tidak perlu koneksi database.
 ?>
 
 <!-- Kepala Halaman -->
@@ -22,13 +21,13 @@ require 'search/functions.php';
     <br>
 
 <!-- Demonstrasi video capable -->
-    <a href="src/demovid.php">
+    <a href="demovid.php">
       <button>Demo Fungsi Video</button>
     </a>
 
 <!-- Kaki, tentang Bantu -->
   <footer>
-    <a href="src/about.php">bantu v0.0.1-pre-alpha</a>
+    <a href="about.php">bantu v0.0.2</a>
   </footer>
 
 </body>

@@ -1,7 +1,8 @@
 <?php
-// Muat fungsi dasar, tangkap GET dari JS ajax
-require 'functions.php';
-$keyword = $_GET["keywordlive"];
+// Muat .env + fungsi pencarian, tangkap GET dari JS ajax
+require __DIR__ . '/../../config/bootstrap.php';
+
+$keyword = isset($_GET['keywordlive']) ? $_GET['keywordlive'] : '';
 $diabetes = cari($keyword);
 ?>
 
